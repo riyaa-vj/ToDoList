@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenii — Clarity for the Overthinking Mind</title>
+
+  <!-- Fonts: Fraunces (display, editorial) + Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:      #F5EFE6;
+      --sand-mid:  #EDE4D8;
+      --warm:      #D6C9B8;
+      --sage:      #8FAF96;
+      --sage-deep: #5E8B6A;
+      --blush:     #E8B4A2;
+      --sky:       #A8C4D4;
+      --sky-deep:  #6A9EB8;
+      --ink:       #2A2420;
+      --ink-mid:   #5A504A;
+      --ink-light: #9A8E86;
+      --white:     #FDFAF6;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body:    'Plus Jakarta Sans', sans-serif;
+      --radius-card:  24px;
+      --radius-pill:  100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--sand);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Animated Background ──────────────────────────────────────── */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(168, 196, 212, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 90% 80%, rgba(232, 180, 162, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 50%, rgba(143, 175, 150, 0.18) 0%, transparent 70%),
+        linear-gradient(160deg, #F0E8DC 0%, #E8DDD0 40%, #DDD4C8 100%);
+      animation: bgShift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0%   { filter: hue-rotate(0deg) brightness(1); }
+      50%  { filter: hue-rotate(8deg) brightness(1.02); }
+      100% { filter: hue-rotate(-5deg) brightness(0.99); }
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat linear infinite;
+    }
+    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(168,196,212,0.6) 0%, transparent 70%); top: -200px; left: -150px; animation-duration: 25s; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(232,180,162,0.5) 0%, transparent 70%); bottom: -100px; right: -100px; animation-duration: 30s; animation-delay: -8s; }
+    .orb-3 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(143,175,150,0.4) 0%, transparent 70%); top: 40%; left: 60%; animation-duration: 20s; animation-delay: -4s; }
+
+    @keyframes orbFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(30px, -20px) scale(1.05); }
+      66%  { transform: translate(-20px, 30px) scale(0.97); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* ─── Layout ──────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+    /* ─── Navbar ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.25rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(16px);
+      background: rgba(245, 239, 230, 0.55);
+      border-bottom: 1px solid rgba(214, 201, 184, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sky-deep));
+      display: inline-block;
+      animation: dotPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--ink-mid); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--sand) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--ink-mid) !important; transform: translateY(-1px); }
+
+    /* ─── Hero ────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(214, 201, 184, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--ink-mid);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sage);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 900px;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sage-deep);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--ink-mid);
+      max-width: 520px;
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+      margin-bottom: 5rem;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--sand);
+      padding: 0.9rem 2.2rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(42,36,32,0.18);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(42,36,32,0.22); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-mid);
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      border: 1.5px solid rgba(90,80,74,0.3);
+      display: flex; align-items: center; gap: 8px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--ink-mid); color: var(--ink); transform: translateY(-1px); }
+
+    /* ─── App Preview Card ────────────────────────────────────────── */
+    .preview-wrap {
+      width: 100%; max-width: 860px;
+      opacity: 0; animation: fadeUp 1s ease 1s forwards;
+      position: relative;
+    }
+
+    .preview-glow {
+      position: absolute; inset: -40px;
+      background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(168,196,212,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .preview-card {
+      background: rgba(255, 253, 248, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow:
+        0 2px 4px rgba(42,36,32,0.04),
+        0 8px 32px rgba(42,36,32,0.08),
+        0 32px 80px rgba(42,36,32,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    /* Browser chrome bar */
+    .preview-chrome {
+      display: flex; align-items: center; gap: 6px;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(214,201,184,0.4);
+      margin-bottom: 1.25rem;
+    }
+
+    .chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .chrome-dot:nth-child(1) { background: #FFB3AE; }
+    .chrome-dot:nth-child(2) { background: #FFDF9B; }
+    .chrome-dot:nth-child(3) { background: #AEDEA7; }
+
+    .chrome-bar {
+      flex: 1; height: 24px;
+      background: rgba(214,201,184,0.25);
+      border-radius: var(--radius-pill);
+      margin: 0 0.5rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .chrome-url { font-size: 0.72rem; color: var(--ink-light); }
+
+    /* Mini app UI inside preview */
+    .app-ui {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1rem;
+      height: 420px;
+    }
+
+    /* Sidebar */
+    .app-sidebar {
+      background: rgba(245,239,230,0.5);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .sidebar-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 1rem; color: var(--ink);
+    }
+
+    .sidebar-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--ink-mid);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .sidebar-item.active { background: rgba(255,255,255,0.7); color: var(--ink); }
+    .sidebar-item:hover:not(.active) { background: rgba(255,255,255,0.4); }
+
+    .sidebar-icon { font-size: 14px; }
+
+    .sidebar-divider { height: 1px; background: rgba(214,201,184,0.4); margin: 0.5rem 0; }
+
+    /* Main panel */
+    .app-main { display: flex; flex-direction: column; gap: 1rem; overflow: hidden; }
+
+    .app-header {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .app-title-sm { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+
+    .app-date { font-size: 0.75rem; color: var(--ink-light); }
+
+    /* Task cards inside preview */
+    .task-section-label {
+      font-size: 0.7rem; font-weight: 600;
+      color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.07em;
+      margin-bottom: 0.5rem;
+    }
+
+    .task-card-mini {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      animation: cardAppear 0.5s ease both;
+    }
+
+    .task-card-mini:nth-child(1) { animation-delay: 1.4s; }
+    .task-card-mini:nth-child(2) { animation-delay: 1.6s; }
+    .task-card-mini:nth-child(3) { animation-delay: 1.8s; }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateX(16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .task-card-mini:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(42,36,32,0.08); }
+
+    .task-check {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid rgba(90,80,74,0.25);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .task-check.done {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .task-check.done::after {
+      content: '';
+      width: 6px; height: 4px;
+      border-left: 2px solid white; border-bottom: 2px solid white;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .task-info { flex: 1; min-width: 0; }
+    .task-title-sm { font-size: 0.8rem; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-title-sm.done { text-decoration: line-through; color: var(--ink-light); }
+    .task-meta-sm { font-size: 0.68rem; color: var(--ink-light); margin-top: 2px; }
+
+    .task-pill {
+      font-size: 0.65rem; font-weight: 600;
+      padding: 3px 8px; border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .pill-high  { background: rgba(220,100,80,0.12); color: #C05040; }
+    .pill-med   { background: rgba(240,170,80,0.15); color: #B07020; }
+    .pill-low   { background: rgba(100,180,120,0.15); color: #407840; }
+
+    /* Focus mode teaser */
+    .focus-teaser {
+      background: linear-gradient(135deg, rgba(94,139,106,0.15), rgba(106,158,184,0.15));
+      border: 1px solid rgba(94,139,106,0.25);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex; align-items: center; gap: 12px;
+      margin-top: auto;
+    }
+
+    .focus-orb {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sky-deep));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      animation: timerPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(94,139,106,0.3); }
+      50%       { box-shadow: 0 0 0 8px rgba(94,139,106,0); }
+    }
+
+    .focus-text { font-size: 0.75rem; color: var(--ink-mid); }
+    .focus-text strong { font-weight: 600; color: var(--ink); display: block; font-size: 0.8rem; }
+
+    /* ─── Social Proof ────────────────────────────────────────────── */
+    .social-proof {
+      padding: 1.5rem 0 0;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.8s ease 1.4s forwards;
+    }
+
+    .avatars { display: flex; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 2px solid var(--sand);
+      margin-left: -8px;
+      font-size: 0.65rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+    }
+
+    .av1 { background: linear-gradient(135deg, #E8B4A2, #C07060); margin-left: 0; }
+    .av2 { background: linear-gradient(135deg, #A8C4D4, #5A8FAA); }
+    .av3 { background: linear-gradient(135deg, #8FAF96, #4A7A5A); }
+    .av4 { background: linear-gradient(135deg, #C4A8D4, #8A5AAA); }
+
+    .proof-text { font-size: 0.8rem; color: var(--ink-mid); }
+    .proof-text strong { color: var(--ink); }
+
+    /* ─── Features ────────────────────────────────────────────────── */
+    .section { padding: 7rem 0; }
+    .section-label {
+      text-align: center;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400; letter-spacing: -0.03em;
+      text-align: center; line-height: 1.1;
+      color: var(--ink); max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+    .section-heading em { font-style: italic; color: var(--sage-deep); }
+
+    .section-sub {
+      text-align: center; font-size: 1rem;
+      color: var(--ink-mid); line-height: 1.7;
+      max-width: 480px; margin: 0 auto 4rem;
+      font-weight: 300;
+    }
+
+    /* Feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 253, 248, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(42,36,32,0.1); }
+
+    .feature-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-sage  { background: rgba(143,175,150,0.2); }
+    .icon-sky   { background: rgba(168,196,212,0.2); }
+    .icon-blush { background: rgba(232,180,162,0.2); }
+    .icon-warm  { background: rgba(214,201,184,0.35); }
+
+    .feature-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 0.6rem; }
+    .feature-desc { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.7; font-weight: 300; }
+
+    /* Focus mode card illustration */
+    .focus-card-inner {
+      background: linear-gradient(135deg, rgba(94,139,106,0.12), rgba(106,158,184,0.12));
+      border-radius: 16px; padding: 2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+
+    .pomodoro-ring {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: conic-gradient(var(--sage) 65%, rgba(214,201,184,0.4) 65%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .pomodoro-ring::before {
+      content: '';
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(255,253,248,0.9);
+      position: absolute;
+    }
+
+    .pomodoro-time {
+      position: relative; z-index: 1;
+      font-family: var(--font-display); font-size: 1.4rem;
+      font-weight: 700; color: var(--ink);
+    }
+
+    .focus-task-display {
+      text-align: center;
+    }
+
+    .focus-task-label { font-size: 0.7rem; font-weight: 600; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+    .focus-task-name { font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+
+    /* ─── Stats row ───────────────────────────────────────────────── */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem; margin-bottom: 5rem;
+    }
+
+    .stat-card {
+      background: rgba(255,253,248,0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: var(--radius-card); padding: 2rem;
+      text-align: center;
+    }
+
+    .stat-num { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--ink); line-height: 1; margin-bottom: 0.5rem; }
+    .stat-label { font-size: 0.85rem; color: var(--ink-mid); font-weight: 300; }
+
+    /* ─── Testimonials ────────────────────────────────────────────── */
+    .testimonial-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .testimonial-card {
+      background: rgba(255,253,248,0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: var(--radius-card); padding: 1.75rem;
+    }
+
+    .testimonial-quote { font-size: 0.95rem; color: var(--ink-mid); line-height: 1.75; font-weight: 300; margin-bottom: 1.25rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .t-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: white; flex-shrink: 0; }
+    .t-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+    .t-role { font-size: 0.75rem; color: var(--ink-light); }
+
+    /* ─── CTA Section ─────────────────────────────────────────────── */
+    .cta-section {
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .cta-card {
+      background: var(--ink);
+      border-radius: 32px;
+      padding: 5rem 3rem;
+      position: relative; overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(168,196,212,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 80% 60%, rgba(232,180,162,0.12) 0%, transparent 55%);
+    }
+
+    .cta-card > * { position: relative; z-index: 1; }
+
+    .cta-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400; letter-spacing: -0.03em;
+      color: var(--sand); line-height: 1.1; margin-bottom: 1rem;
+    }
+
+    .cta-heading em { font-style: italic; color: rgba(168,196,212,0.9); }
+
+    .cta-sub { font-size: 1rem; color: rgba(245,239,230,0.6); font-weight: 300; margin-bottom: 2.5rem; }
+
+    .btn-light {
+      background: var(--sand);
+      color: var(--ink);
+      padding: 0.9rem 2.2rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    }
+
+    .btn-light:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(0,0,0,0.35); }
+
+    /* ─── Footer ──────────────────────────────────────────────────── */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid rgba(214,201,184,0.4);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem; color: var(--ink-light);
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .footer-logo { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ─── Animations ──────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .app-ui { grid-template-columns: 1fr; }
+      .app-sidebar { display: none; }
+      .feature-card.large { grid-column: span 1; grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Atmospheric background -->
+  <div class="bg-canvas"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ─── Navbar ─────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-logo">
+      zenii <span class="logo-dot"></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#focus">Focus Mode</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#" class="nav-cta">Get started free</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── Hero ──────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;">
+
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Now in early access
+      </div>
+
+      <h1 class="hero-headline">
+        Designed for minds<br>that <em>think too much.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Zenii turns the exhausting loop of planning, forgetting, and procrastinating into a clear, calm path forward — one task at a time.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Start for free — no card needed</a>
+        <a href="#features" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5L10 8L6.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          See how it works
+        </a>
+      </div>
+
+      <!-- App Preview -->
+      <div class="preview-wrap">
+        <div class="preview-glow"></div>
+        <div class="preview-card">
+          <!-- Browser chrome -->
+          <div class="preview-chrome">
+            <div class="chrome-dot"></div>
+            <div class="chrome-dot"></div>
+            <div class="chrome-dot"></div>
+            <div class="chrome-bar">
+              <span class="chrome-url">app.zenii.co · dashboard</span>
+            </div>
+          </div>
+
+          <!-- Mini app UI -->
+          <div class="app-ui">
+            <!-- Sidebar -->
+            <div class="app-sidebar">
+              <div class="sidebar-logo">zenii ·</div>
+              <div class="sidebar-item active"><span class="sidebar-icon">⬡</span> Dashboard</div>
+              <div class="sidebar-item"><span class="sidebar-icon">◎</span> Focus Mode</div>
+              <div class="sidebar-item"><span class="sidebar-icon">◫</span> Kanban</div>
+              <div class="sidebar-item"><span class="sidebar-icon">◷</span> Calendar</div>
+              <div class="sidebar-divider"></div>
+              <div class="sidebar-item"><span class="sidebar-icon">▦</span> Analytics</div>
+              <div class="sidebar-item"><span class="sidebar-icon">◈</span> Settings</div>
+            </div>
+
+            <!-- Main content -->
+            <div class="app-main">
+              <div class="app-header">
+                <div>
+                  <div class="app-title-sm">Good morning ✦</div>
+                  <div class="app-date">Wednesday, 4 tasks remaining</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="task-section-label">Today's focus</div>
+                <div class="task-card-mini">
+                  <div class="task-check"></div>
+                  <div class="task-info">
+                    <div class="task-title-sm">Finish product design review</div>
+                    <div class="task-meta-sm">Due 5:00 PM · 3/5 subtasks</div>
+                  </div>
+                  <span class="task-pill pill-high">High</span>
+                </div>
+                <div class="task-card-mini">
+                  <div class="task-check done"></div>
+                  <div class="task-info">
+                    <div class="task-title-sm done">Morning journaling</div>
+                    <div class="task-meta-sm">Done at 9:12 AM</div>
+                  </div>
+                  <span class="task-pill pill-low">Low</span>
+                </div>
+                <div class="task-card-mini">
+                  <div class="task-check"></div>
+                  <div class="task-info">
+                    <div class="task-title-sm">Study DSA — Arrays & Hashing</div>
+                    <div class="task-meta-sm">Due tomorrow · 0/4 subtasks</div>
+                  </div>
+                  <span class="task-pill pill-med">Med</span>
+                </div>
+              </div>
+
+              <!-- Focus Mode teaser -->
+              <div class="focus-teaser" style="margin-top:auto">
+                <div class="focus-orb">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="white" stroke-width="1.5"/><path d="M8 5v4l2.5 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="focus-text">
+                  <strong>Focus session ready</strong>
+                  25 min · Design review · Click to begin
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social proof -->
+      <div class="social-proof">
+        <div class="avatars">
+          <div class="avatar av1">AK</div>
+          <div class="avatar av2">MS</div>
+          <div class="avatar av3">RJ</div>
+          <div class="avatar av4">PL</div>
+        </div>
+        <p class="proof-text"><strong>2,400+</strong> overthinkers already found their focus</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Stats ──────────────────────────────────────────────────── -->
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <div class="stats-row reveal">
+        <div class="stat-card">
+          <div class="stat-num">68%</div>
+          <div class="stat-label">more tasks completed in the first week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2.4×</div>
+          <div class="stat-label">longer deep focus sessions on average</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">91%</div>
+          <div class="stat-label">of users feel less overwhelmed after 7 days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Features ──────────────────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <p class="section-label reveal">What Zenii does differently</p>
+      <h2 class="section-heading reveal">Built around how you <em>actually</em> work</h2>
+      <p class="section-sub reveal">Not another list app. A system designed to bridge the gap between intention and execution.</p>
+
+      <div class="feature-grid reveal">
+
+        <!-- Focus Mode — large card -->
+        <div class="feature-card large" id="focus">
+          <div>
+            <div class="feature-icon icon-sage">🎯</div>
+            <h3 class="feature-title">Focus Mode</h3>
+            <p class="feature-desc">Enter a distraction-free full-screen state showing exactly one task. Paired with a built-in Pomodoro timer and session logging — so you always know where your time went.</p>
+          </div>
+          <div class="focus-card-inner">
+            <div class="pomodoro-ring">
+              <span class="pomodoro-time">16:42</span>
+            </div>
+            <div class="focus-task-display">
+              <div class="focus-task-label">Now focusing on</div>
+              <div class="focus-task-name">Product design review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-sky">🧠</div>
+          <h3 class="feature-title">Smart Breakdown</h3>
+          <p class="feature-desc">Type a vague goal like "Study DSA" and Zenii's AI will split it into clear, logical subtasks so you always know what to do next.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-blush">📊</div>
+          <h3 class="feature-title">Analytics Dashboard</h3>
+          <p class="feature-desc">See your streak, weekly completion rate, total focus time, and productivity charts — all in one calm, beautiful view.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-sage">🗂️</div>
+          <h3 class="feature-title">Drag & Drop Kanban</h3>
+          <p class="feature-desc">Visual board with Todo → In Progress → Done columns. Drag tasks as your day moves forward. See your work flow, not just pile up.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-warm">📅</div>
+          <h3 class="feature-title">Calendar View</h3>
+          <p class="feature-desc">Monthly calendar with task dots. Click a date to see what's due. Drag tasks to reschedule. Your week at a glance, always.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-sky">🏷️</div>
+          <h3 class="feature-title">Tags & Filters</h3>
+          <p class="feature-desc">Multi-tag support with real-time search and filters by status, priority, or date. Find any task in under 2 seconds.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Testimonials ──────────────────────────────────────────── -->
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <h2 class="section-heading reveal">What overthinkers say</h2>
+      <p class="section-sub reveal">Real feedback from people who've made the shift from chaos to clarity.</p>
+
+      <div class="testimonial-grid reveal">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"I've tried every productivity app. Zenii is the first one that doesn't make me feel guilty for having too many tasks. The Focus Mode changed everything."</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#E8B4A2,#C07060)">AK</div>
+            <div><div class="t-name">Aryan Kapoor</div><div class="t-role">CS student, IIT Delhi</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"The Smart Breakdown feature is like having a mentor who breaks down every task into bite-sized steps. I finally finished my side project."</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#A8C4D4,#5A8FAA)">MS</div>
+            <div><div class="t-name">Mihir Shah</div><div class="t-role">Freelance designer</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"The Kanban view + analytics combo showed me I was spending 70% of my time on low-priority tasks. That alone was worth it."</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#8FAF96,#4A7A5A)">RJ</div>
+            <div><div class="t-name">Riya Joshi</div><div class="t-role">Product manager</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────────────────────────── -->
+  <section class="cta-section" id="pricing">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2 class="cta-heading">Stop planning.<br><em>Start doing.</em></h2>
+        <p class="cta-sub">Free forever for the core features. Your focus, your pace.</p>
+        <a href="#" class="btn-light">Create your free account →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;width:100%">
+      <span class="footer-logo">zenii ·</span>
+      <ul class="footer-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+      <span>© 2025 Zenii. Designed for overthinkers.</span>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Scroll reveal ─────────────────────────────────────────────
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ─── Navbar scroll shadow ──────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow =
+        window.scrollY > 20 ? '0 4px 24px rgba(42,36,32,0.08)' : 'none';
+    });
+
+    // ─── Animate pomodoro ring ─────────────────────────────────────
+    let pct = 65;
+    let dir = -1;
+    setInterval(() => {
+      pct += dir * 0.3;
+      if (pct < 5 || pct > 95) dir *= -1;
+      document.querySelector('.pomodoro-ring').style.background =
+        `conic-gradient(var(--sage) ${pct}%, rgba(214,201,184,0.4) ${pct}%)`;
+    }, 60);
+  </script>
+
+</body>
+</html>
